@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 
 /// 1. Minimal — the general "Try it": a primary button with a visible state

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' show CircleAvatar, SelectableText;
+import 'package:material_ui/material_ui.dart' show CircleAvatar, SelectableText;
 import 'package:flutter/widgets.dart';
 import 'package:nib_motion/nib_motion.dart' show NibShimmer;
 

@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The locked Nib design-token palette, exposed as a [ThemeExtension] so
 /// every component reads colors/radii from [NibTheme.of] instead of

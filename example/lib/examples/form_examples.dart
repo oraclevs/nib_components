@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 
 /// A real Flutter [Form] built entirely out of Nib fields — [NibInput] and

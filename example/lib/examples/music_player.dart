@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // `NibNavItem` exists in both packages; this screen uses nib_motion's nav bar.
 import 'package:nib_components/nib_components.dart' hide NibNavItem;
 import 'package:nib_motion/nib_motion.dart'
