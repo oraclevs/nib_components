@@ -757,9 +757,8 @@ class _NibComboboxState<T> extends State<NibCombobox<T>> {
         hintText: (widget.multiSelect && _controller.selectedValues.isNotEmpty)
             ? null
             : widget.placeholder,
-        hintStyle: TextStyle(
-          color: theme.mutedForeground,
-        ).merge(widget.hintStyle),
+        hintStyle: TextStyle(color: theme.mutedForeground)
+            .merge(widget.hintStyle),
         contentPadding: EdgeInsets.zero,
       ),
     );

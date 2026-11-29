@@ -53,9 +53,8 @@ class _MenuHarnessState extends State<_MenuHarness> {
   Widget build(BuildContext context) => MaterialApp(
     theme: ThemeData(extensions: const [NibTheme.dark]),
     builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(widget.textScale)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(widget.textScale)),
       child: child!,
     ),
     home: Scaffold(

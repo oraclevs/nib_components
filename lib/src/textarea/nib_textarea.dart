@@ -356,9 +356,9 @@ class _NibTextareaState extends FormFieldState<String> {
         isDense: true,
         isCollapsed: true,
         hintText: widget.placeholder,
-        hintStyle: const TextStyle(
-          fontSize: 14,
-        ).copyWith(color: theme.mutedForeground).merge(widget.hintStyle),
+        hintStyle: const TextStyle(fontSize: 14)
+            .copyWith(color: theme.mutedForeground)
+            .merge(widget.hintStyle),
         counterText: '',
       ),
     );

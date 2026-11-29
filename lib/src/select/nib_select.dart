@@ -855,9 +855,8 @@ class _NibSelectState<T> extends State<NibSelect<T>> {
         widget.placeholder,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: theme.mutedForeground,
-        ).merge(widget.placeholderStyle),
+        style: TextStyle(color: theme.mutedForeground)
+            .merge(widget.placeholderStyle),
       );
     } else if (widget.multiSelect) {
       label = Text(

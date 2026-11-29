@@ -167,8 +167,7 @@ class HoverCardProfileExample extends StatelessWidget {
           content: _ProfileCard(
             handle: '@ada',
             name: 'Ada Lovelace',
-            bio:
-                'Wrote the first algorithm. Occasionally tweets about analytical engines.',
+            bio: 'Wrote the first algorithm. Occasionally tweets about analytical engines.',
           ),
         ),
       ],

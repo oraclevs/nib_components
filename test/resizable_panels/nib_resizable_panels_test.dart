@@ -28,8 +28,7 @@ void main() {
             NibResizablePanel(child: const Text('C')),
           ],
         ),
-        width:
-            500, // above 3 * 160 so this stays out of the narrow-viewport fallback
+        width: 500, // above 3 * 160 so this stays out of the narrow-viewport fallback
       ),
     );
 
@@ -165,8 +164,7 @@ void main() {
             NibResizablePanel(child: const SizedBox.expand()),
           ],
         ),
-        width:
-            500, // above 3 * 160 so this stays out of the narrow-viewport fallback
+        width: 500, // above 3 * 160 so this stays out of the narrow-viewport fallback
       ),
     );
 
@@ -201,8 +199,7 @@ void main() {
               NibResizablePanel(child: const SizedBox.expand(), minSize: 0.3),
             ],
           ),
-          width:
-              500, // above 3 * 160 so this stays out of the narrow-viewport fallback
+          width: 500, // above 3 * 160 so this stays out of the narrow-viewport fallback
         ),
       );
 
@@ -278,8 +275,7 @@ void main() {
               ),
             ],
           ),
-          width:
-              500, // above 3 * 160 so this stays out of the narrow-viewport fallback
+          width: 500, // above 3 * 160 so this stays out of the narrow-viewport fallback
         ),
       );
 
@@ -447,8 +443,7 @@ void main() {
             NibResizablePanel(child: const SizedBox.expand()),
           ],
         ),
-        width:
-            500, // above 3 * 160 so this stays out of the narrow-viewport fallback
+        width: 500, // above 3 * 160 so this stays out of the narrow-viewport fallback
       ),
     );
 

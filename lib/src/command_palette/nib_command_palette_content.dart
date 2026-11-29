@@ -237,9 +237,8 @@ class _NibCommandPaletteContentState extends State<NibCommandPaletteContent> {
           filled: false,
           border: InputBorder.none,
           hintText: widget.placeholder,
-          hintStyle: TextStyle(
-            color: theme.mutedForeground,
-          ).merge(widget.hintStyle),
+          hintStyle: TextStyle(color: theme.mutedForeground)
+              .merge(widget.hintStyle),
           prefixIcon: Icon(Icons.search, color: theme.mutedForeground),
         ),
       ),
