@@ -13,18 +13,9 @@ in the published package.
 
 ## Test queue reordering on a Mac
 
-The override pins the unpublished NibMotion candidate used by CI:
-
 ```sh
-git clone --branch chore/flutter-3.50-motion-0.4.0 --single-branch https://github.com/oraclevs/nib_components.git
+git clone https://github.com/oraclevs/nib_components.git
 cd nib_components/example
-cat > pubspec_overrides.yaml <<'EOF'
-dependency_overrides:
-  nib_motion:
-    git:
-      url: https://github.com/oraclevs/nib_motion.git
-      ref: a4113f0ce2d879280df0dcc4a80db4230dfef404
-EOF
 flutter create --no-pub --platforms=macos --project-name nib_components_example .
 flutter pub get
 flutter run -d macos

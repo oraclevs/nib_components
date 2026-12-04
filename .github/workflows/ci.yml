@@ -20,25 +20,12 @@ jobs:
           flutter-version: '3.50.0'
           channel: stable
           cache: true
-      - name: Resolve NibMotion from the reviewed Git commit
-        run: |
-          cat > pubspec_overrides.yaml <<'EOF'
-          dependency_overrides:
-            nib_motion:
-              git:
-                url: https://github.com/oraclevs/nib_motion.git
-                ref: a4113f0ce2d879280df0dcc4a80db4230dfef404
-          EOF
-          cp pubspec_overrides.yaml example/pubspec_overrides.yaml
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed lib test example/lib
       - run: flutter analyze --fatal-infos
       - run: flutter test
       - run: cd example && flutter pub get && flutter analyze --fatal-infos
       - run: cd example && flutter test
-      - name: Validate publishable archive after NibMotion is published
-        if: github.ref == 'refs/heads/main' && matrix.os == 'ubuntu-latest'
-        run: |
-          rm pubspec_overrides.yaml example/pubspec_overrides.yaml
-          flutter pub get
-          dart pub publish --dry-run
+      - name: Validate publishable archive
+        if: matrix.os == 'ubuntu-latest'
+        run: dart pub publish --dry-run
