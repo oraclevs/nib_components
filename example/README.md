@@ -31,10 +31,10 @@ flutter run -d macos
 ```
 
 Open **Queue reorder and swipe test** at the top of the gallery, then open the
-test queue. Drag a row by its handle: the other rows should move while the
-pointer is down. Swipe a row left to remove it. This tests the example's queue
-UI; an app using a release-only `NibDraggable.onDragEnd` still needs the same
-reorderable-list change in its own screen.
+test queue. Drag from a song title or its handle. The other rows should move
+while the pointer is down. Swipe a row left to remove it. This tests the
+example's queue UI. An app using a release-only `NibDraggable.onDragEnd` still
+needs the same reorderable-list change in its own screen.
 
 Browse the [component catalog](https://www.nibmotion.xyz/components),
 [examples](https://www.nibmotion.xyz/examples), and

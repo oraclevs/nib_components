@@ -50,43 +50,42 @@ class _QueueState extends State<_Queue> {
           animate: const NibAnim(opacity: 1, y: 0),
           exit: const NibAnim(opacity: 0, x: 80),
           transition: NibTransition.springSnappy,
-          child: NibSwipeDismiss(
-            dismissDirection: DismissDirection.endToStart,
-            dismissThreshold: 0.4,
-            onDismissed: () => setState(() => _tracks.remove(title)),
-            background: Container(
-              alignment: Alignment.centerRight,
-              padding: const EdgeInsets.only(right: 16),
-              color: Theme.of(context).colorScheme.errorContainer,
-              child: const Icon(Icons.delete_outline_rounded),
-            ),
-            child: SizedBox(
-              height: _rowHeight,
-              child: Row(
-                children: [
-                  ReorderableDragStartListener(
-                    index: index,
-                    child: SizedBox(
-                      key: ValueKey('handle-$title'),
+          child: ReorderableDragStartListener(
+            index: index,
+            child: NibSwipeDismiss(
+              dismissDirection: DismissDirection.endToStart,
+              dismissThreshold: 0.4,
+              onDismissed: () => setState(() => _tracks.remove(title)),
+              background: Container(
+                alignment: Alignment.centerRight,
+                padding: const EdgeInsets.only(right: 16),
+                color: Theme.of(context).colorScheme.errorContainer,
+                child: const Icon(Icons.delete_outline_rounded),
+              ),
+              child: SizedBox(
+                height: _rowHeight,
+                child: Row(
+                  children: [
+                    const SizedBox(
                       width: 48,
                       height: _rowHeight,
-                      child: const Icon(Icons.drag_handle_rounded),
+                      child: Icon(Icons.drag_handle_rounded),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  ),
-                  IconButton(
-                    tooltip: 'Remove $title',
-                    onPressed: () => setState(() => _tracks.remove(title)),
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-                ],
+                    IconButton(
+                      tooltip: 'Remove $title',
+                      onPressed: () => setState(() => _tracks.remove(title)),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

@@ -1,10 +1,12 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nib_components_example/examples/queue_reorder_example.dart';
 import 'package:nib_motion/nib_motion.dart';
 
 void main() {
-  testWidgets('queue reorders during handle drag and swipes to remove', (
+  testWidgets('queue reorders from the row and swipes to remove', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -19,7 +21,8 @@ void main() {
     final secondStart = tester.getTopLeft(second).dy;
     final lastStart = tester.getTopLeft(last).dy;
     final drag = await tester.startGesture(
-      tester.getCenter(find.byKey(const ValueKey('handle-Motion Study'))),
+      tester.getCenter(first),
+      kind: PointerDeviceKind.mouse,
     );
     await drag.moveBy(const Offset(0, 40));
     await tester.pump(const Duration(milliseconds: 16));
@@ -49,5 +52,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(first, findsNothing);
+
+    await tester.tap(find.byTooltip('Remove Quiet Signal'));
+    await tester.pumpAndSettle();
+    expect(second, findsNothing);
   });
 }
