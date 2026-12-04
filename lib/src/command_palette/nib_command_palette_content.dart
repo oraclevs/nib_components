@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:nib_motion/nib_motion.dart'
     show NibAnim, NibMotion, NibTransition;
@@ -237,9 +237,8 @@ class _NibCommandPaletteContentState extends State<NibCommandPaletteContent> {
           filled: false,
           border: InputBorder.none,
           hintText: widget.placeholder,
-          hintStyle: TextStyle(
-            color: theme.mutedForeground,
-          ).merge(widget.hintStyle),
+          hintStyle: TextStyle(color: theme.mutedForeground)
+              .merge(widget.hintStyle),
           prefixIcon: Icon(Icons.search, color: theme.mutedForeground),
         ),
       ),

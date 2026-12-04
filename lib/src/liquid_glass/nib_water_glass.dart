@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:nib_motion/nib_motion.dart';
+
 import '../theme/nib_theme.dart';
 
 /// Experimental water material with sharp, independently accessible content.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_components/nib_components.dart';
 import 'package:nib_motion/nib_motion.dart' show MotionValue;
@@ -156,20 +156,17 @@ void main() {
     },
   );
 
-  testWidgets(
-    'a childless leaf render object with no recognized type falls back to a bone '
-    'sized to its real size (e.g. a bare SizedBox)',
-    (tester) async {
-      final element = await _pumpAndFindElement(
-        tester,
-        const SizedBox(width: 50, height: 20),
-      );
-      final commands = computeBonePaintCommands(element, Offset.zero, _palette);
-      expect(commands, hasLength(1));
-      expect(commands.single.kind, BonePaintKind.bone);
-      expect(commands.single.rect.size, const Size(50, 20));
-    },
-  );
+  testWidgets('a childless leaf render object with no recognized type falls back to a bone '
+      'sized to its real size (e.g. a bare SizedBox)', (tester) async {
+    final element = await _pumpAndFindElement(
+      tester,
+      const SizedBox(width: 50, height: 20),
+    );
+    final commands = computeBonePaintCommands(element, Offset.zero, _palette);
+    expect(commands, hasLength(1));
+    expect(commands.single.kind, BonePaintKind.bone);
+    expect(commands.single.rect.size, const Size(50, 20));
+  });
 
   testWidgets(
     'a DecoratedBox with a child preserves its own real decoration and still bones its child',
@@ -208,31 +205,28 @@ void main() {
     },
   );
 
-  testWidgets(
-    'a StatefulWidget composing a DecoratedBox chrome around a CircleAvatar+Text preserves '
-    'the chrome and shades the content (the NibCard shape)',
-    (tester) async {
-      final element = await _pumpAndFindElement(
-        tester,
-        _StatefulLeaf(
-          child: DecoratedBox(
-            decoration: const BoxDecoration(color: Colors.black12),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: const [CircleAvatar(radius: 16), Text('Name')],
-            ),
+  testWidgets('a StatefulWidget composing a DecoratedBox chrome around a CircleAvatar+Text preserves '
+      'the chrome and shades the content (the NibCard shape)', (tester) async {
+    final element = await _pumpAndFindElement(
+      tester,
+      _StatefulLeaf(
+        child: DecoratedBox(
+          decoration: const BoxDecoration(color: Colors.black12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: const [CircleAvatar(radius: 16), Text('Name')],
           ),
         ),
-      );
-      final commands = computeBonePaintCommands(element, Offset.zero, _palette);
-      // 1 decoration (the chrome) + 2 bones (avatar circle, text bar).
-      expect(
-        commands.where((c) => c.kind == BonePaintKind.decoration),
-        hasLength(1),
-      );
-      expect(commands.where((c) => c.kind == BonePaintKind.bone), hasLength(2));
-    },
-  );
+      ),
+    );
+    final commands = computeBonePaintCommands(element, Offset.zero, _palette);
+    // 1 decoration (the chrome) + 2 bones (avatar circle, text bar).
+    expect(
+      commands.where((c) => c.kind == BonePaintKind.decoration),
+      hasLength(1),
+    );
+    expect(commands.where((c) => c.kind == BonePaintKind.bone), hasLength(2));
+  });
 
   testWidgets(
     "NibSkeletonRenderMount lays out to exactly its real child's size, no crash",

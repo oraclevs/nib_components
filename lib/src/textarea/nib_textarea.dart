@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:nib_motion/nib_motion.dart'
     show NibAnim, NibMotion, NibTransition;
@@ -356,9 +356,9 @@ class _NibTextareaState extends FormFieldState<String> {
         isDense: true,
         isCollapsed: true,
         hintText: widget.placeholder,
-        hintStyle: const TextStyle(
-          fontSize: 14,
-        ).copyWith(color: theme.mutedForeground).merge(widget.hintStyle),
+        hintStyle: const TextStyle(fontSize: 14)
+            .copyWith(color: theme.mutedForeground)
+            .merge(widget.hintStyle),
         counterText: '',
       ),
     );

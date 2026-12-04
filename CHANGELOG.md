@@ -1,3 +1,8 @@
+## 0.3.0
+
+- Support Flutter 3.50 and its standalone `material_ui` package. Material types in the public API now come from `material_ui`.
+- Require `nib_motion: ^0.4.0` and Flutter 3.50 or newer.
+
 ## 0.2.3
 
 - Forward `NibWaterGlass.sampling`, `quality`, `material` and `sampleInterval`

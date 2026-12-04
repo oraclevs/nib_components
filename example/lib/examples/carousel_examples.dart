@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 
 /// An image slide — shows how a real photo renders inside the carousel:

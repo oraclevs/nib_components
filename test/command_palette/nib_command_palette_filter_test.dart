@@ -93,19 +93,16 @@ void main() {
   });
 
   group('groupActions', () {
-    test(
-      'clusters consecutive same-group actions, preserves first-appearance order',
-      () {
-        final buckets = groupActions(_actions);
-        expect(buckets.map((b) => b.group), ['File', null, 'Navigation']);
-        expect(buckets[0].actions.map((a) => a.id), ['new-file', 'open-file']);
-        expect(buckets[1].actions.map((a) => a.id), [
-          'toggle-sidebar',
-          'toggle-panel',
-        ]);
-        expect(buckets[2].actions.map((a) => a.id), ['go-to-line']);
-      },
-    );
+    test('clusters consecutive same-group actions, preserves first-appearance order', () {
+      final buckets = groupActions(_actions);
+      expect(buckets.map((b) => b.group), ['File', null, 'Navigation']);
+      expect(buckets[0].actions.map((a) => a.id), ['new-file', 'open-file']);
+      expect(buckets[1].actions.map((a) => a.id), [
+        'toggle-sidebar',
+        'toggle-panel',
+      ]);
+      expect(buckets[2].actions.map((a) => a.id), ['go-to-line']);
+    });
 
     test('all-ungrouped input is a single null-group bucket', () {
       final buckets = groupActions(const [

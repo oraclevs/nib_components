@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 import 'package:nib_motion/nib_motion.dart' show NibTransition;
 
@@ -167,8 +167,7 @@ class HoverCardProfileExample extends StatelessWidget {
           content: _ProfileCard(
             handle: '@ada',
             name: 'Ada Lovelace',
-            bio:
-                'Wrote the first algorithm. Occasionally tweets about analytical engines.',
+            bio: 'Wrote the first algorithm. Occasionally tweets about analytical engines.',
           ),
         ),
       ],

@@ -1,6 +1,6 @@
 import 'dart:ui' show FragmentProgram, FragmentShader;
 
-import 'package:flutter/material.dart' show CircleAvatar, SelectableText;
+import 'package:material_ui/material_ui.dart' show CircleAvatar, SelectableText;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/widgets.dart';

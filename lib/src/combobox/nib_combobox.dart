@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:nib_motion/nib_motion.dart'
     show NibAnim, NibMotion, NibTransition;
@@ -757,9 +757,8 @@ class _NibComboboxState<T> extends State<NibCombobox<T>> {
         hintText: (widget.multiSelect && _controller.selectedValues.isNotEmpty)
             ? null
             : widget.placeholder,
-        hintStyle: TextStyle(
-          color: theme.mutedForeground,
-        ).merge(widget.hintStyle),
+        hintStyle: TextStyle(color: theme.mutedForeground)
+            .merge(widget.hintStyle),
         contentPadding: EdgeInsets.zero,
       ),
     );

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_components/nib_components.dart';
@@ -53,9 +53,8 @@ class _MenuHarnessState extends State<_MenuHarness> {
   Widget build(BuildContext context) => MaterialApp(
     theme: ThemeData(extensions: const [NibTheme.dark]),
     builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(widget.textScale)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(widget.textScale)),
       child: child!,
     ),
     home: Scaffold(

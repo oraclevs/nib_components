@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 
 /// Trigger board — fire each variant at a chosen position. All calls are

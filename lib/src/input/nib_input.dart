@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:nib_motion/nib_motion.dart'
     show NibAnim, NibMotion, NibTransition;
@@ -366,9 +366,9 @@ class _NibInputState extends FormFieldState<String> {
           LengthLimitingTextInputFormatter(widget.maxLength),
       ],
       maxLines: 1,
-      style: const TextStyle(
-        fontSize: 14,
-      ).copyWith(color: theme.foreground).merge(widget.style),
+      style: const TextStyle(fontSize: 14)
+          .copyWith(color: theme.foreground)
+          .merge(widget.style),
       cursorColor: theme.primary,
       decoration: InputDecoration(
         // Explicit `filled: false` so an ambient Material `InputDecorationTheme`
@@ -387,9 +387,9 @@ class _NibInputState extends FormFieldState<String> {
         isDense: true,
         isCollapsed: true,
         hintText: widget.placeholder,
-        hintStyle: const TextStyle(
-          fontSize: 14,
-        ).copyWith(color: theme.mutedForeground).merge(widget.hintStyle),
+        hintStyle: const TextStyle(fontSize: 14)
+            .copyWith(color: theme.mutedForeground)
+            .merge(widget.hintStyle),
       ),
     );
 

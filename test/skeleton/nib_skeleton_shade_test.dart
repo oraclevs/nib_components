@@ -1,6 +1,6 @@
 import 'dart:typed_data' show Uint8List;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_components/nib_components.dart';
 import 'package:nib_components/src/skeleton/nib_skeleton_render_mount.dart';
@@ -96,17 +96,14 @@ Future<void> _pumpShaded(
 }
 
 void main() {
-  testWidgets(
-    'a StatefulWidget is walked through by the render-mount engine, not flattened '
-    'into a generic fallback box',
-    (tester) async {
-      await _pumpShaded(tester, const _CustomStateful());
-      expect(find.byType(NibSkeletonRenderMount), findsOneWidget);
-      // The real Text is genuinely mounted (real lifecycle) — just not painted.
-      expect(find.text('stateful content'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    },
-  );
+  testWidgets('a StatefulWidget is walked through by the render-mount engine, not flattened '
+      'into a generic fallback box', (tester) async {
+    await _pumpShaded(tester, const _CustomStateful());
+    expect(find.byType(NibSkeletonRenderMount), findsOneWidget);
+    // The real Text is genuinely mounted (real lifecycle) — just not painted.
+    expect(find.text('stateful content'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('NibSkeletonBone overrides detection with its explicit shape', (
     tester,
@@ -286,14 +283,11 @@ void main() {
     },
   );
 
-  testWidgets(
-    'a dimensionless childless SizedBox (SizedBox()) also stays invisible rather than '
-    'falling back to a fallback-sized bone box',
-    (tester) async {
-      await _pumpShaded(tester, const SizedBox());
-      expect(find.byType(DecoratedBox), findsNothing);
-    },
-  );
+  testWidgets('a dimensionless childless SizedBox (SizedBox()) also stays invisible rather than '
+      'falling back to a fallback-sized bone box', (tester) async {
+    await _pumpShaded(tester, const SizedBox());
+    expect(find.byType(DecoratedBox), findsNothing);
+  });
 
   testWidgets(
     'Row/Column/Padding preserve structure and shade their children',

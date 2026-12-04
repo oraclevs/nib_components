@@ -25,6 +25,7 @@ import 'examples/navigation_menu_examples.dart';
 import 'examples/otp_input_examples.dart';
 import 'examples/pagination_examples.dart';
 import 'examples/popover_examples.dart';
+import 'examples/queue_reorder_example.dart';
 import 'examples/radio_group_examples.dart';
 import 'examples/resizable_panels_examples.dart';
 import 'examples/select_examples.dart';
@@ -49,6 +50,10 @@ class CatalogEntry {
 /// Add one entry here as each component in NIB_COMPONENTS_MASTER_PROMPT.md
 /// section 3 lands.
 final List<CatalogEntry> nibCatalog = <CatalogEntry>[
+  CatalogEntry(
+    name: 'Queue reorder and swipe test',
+    builder: (context) => const QueueReorderExample(),
+  ),
   CatalogEntry(
     name: '🎵 Music Player (Liquid Glass showcase)',
     builder: (context) => const MusicPlayerExample(),

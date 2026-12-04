@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 // `NibNavItem` exists in both packages (nib_components' navigation-menu item and
 // nib_motion's nav-bar item); this screen uses nib_motion's, so hide the other.
 import 'package:nib_components/nib_components.dart' hide NibNavItem;

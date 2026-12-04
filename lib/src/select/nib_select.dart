@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:nib_motion/nib_motion.dart'
     show NibAnim, NibMotion, NibMotionList, NibPresence, NibTransition;
@@ -855,9 +855,8 @@ class _NibSelectState<T> extends State<NibSelect<T>> {
         widget.placeholder,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          color: theme.mutedForeground,
-        ).merge(widget.placeholderStyle),
+        style: TextStyle(color: theme.mutedForeground)
+            .merge(widget.placeholderStyle),
       );
     } else if (widget.multiSelect) {
       label = Text(

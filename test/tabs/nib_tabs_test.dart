@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nib_components/nib_components.dart';
 import 'package:nib_motion/nib_motion.dart' show NibMotion;
@@ -116,17 +116,18 @@ void main() {
       expect(left2, greaterThan(left0));
     });
 
-    testWidgets('introduces no extra Scrollable — the panel never traps scroll', (
-      tester,
-    ) async {
-      await tester.pumpWidget(_host(NibTabs(tabs: _panels())));
-      await tester.pumpAndSettle();
+    testWidgets(
+      'introduces no extra Scrollable — the panel never traps scroll',
+      (tester) async {
+        await tester.pumpWidget(_host(NibTabs(tabs: _panels())));
+        await tester.pumpAndSettle();
 
-      // The only Scrollable is the widget's own single vertical CustomScrollView;
-      // the panel is part of it, not its own competing Scrollable.
-      expect(find.byType(CustomScrollView), findsOneWidget);
-      expect(find.byType(Scrollable), findsOneWidget);
-    });
+        // The only Scrollable is the widget's own single vertical CustomScrollView;
+        // the panel is part of it, not its own competing Scrollable.
+        expect(find.byType(CustomScrollView), findsOneWidget);
+        expect(find.byType(Scrollable), findsOneWidget);
+      },
+    );
 
     testWidgets('separates panels by panelGap during a drag (the gutter)', (
       tester,

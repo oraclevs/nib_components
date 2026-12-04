@@ -36,20 +36,18 @@ state, and several accept `animated: true` for state transitions.
 ## Installation
 
 ```bash
-flutter pub add nib_components
+flutter pub add nib_components material_ui
 ```
 
-This also installs `nib_motion`. Version 0.2.3 requires Motion 0.3.5 or later
-within the 0.3 series, including its water APIs. Keep this requirement in mind
-if your app pins or overrides Motion.
+This also installs `nib_motion`. Version 0.3.0 requires NibMotion 0.4.0 and Flutter’s standalone `material_ui` package. Add `material_ui` directly when your app imports Material widgets.
 
-The package requires Dart 3.12.1 or later (below 4.0) and Flutter 3.29 or later.
+The package requires Dart 3.13 or later (below 4.0) and Flutter 3.50 or later.
 Both constraints apply; use a Flutter SDK that includes a compatible Dart SDK.
 
 ## Usage
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nib_components/nib_components.dart';
 
 void main() => runApp(const MyApp());
