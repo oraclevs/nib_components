@@ -23,7 +23,7 @@ dependency_overrides:
   nib_motion:
     git:
       url: https://github.com/oraclevs/nib_motion.git
-      ref: 55a58363d893862748e120b6f9139574ea9622c6
+      ref: a4113f0ce2d879280df0dcc4a80db4230dfef404
 EOF
 flutter create --no-pub --platforms=macos --project-name nib_components_example .
 flutter pub get
